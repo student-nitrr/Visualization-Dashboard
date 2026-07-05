@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualization Dashboard | Blackcoffer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Plotly.js CDN -->
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-chart-line"></i></span>
+                    <span class="logo-text">InsightDb</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#"><i class="fa-solid fa-house"></i> Overview</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-filters">
+                <div class="filters-header">
+                    <i class="fa-solid fa-filter"></i>
+                    <h2>Filters</h2>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-endyear">End Year</label>
+                    <select id="filter-endyear" class="filter-control">
+                        <option value="">All Years</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-topic">Topic</label>
+                    <select id="filter-topic" class="filter-control">
+                        <option value="">All Topics</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-sector">Sector</label>
+                    <select id="filter-sector" class="filter-control">
+                        <option value="">All Sectors</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-region">Region</label>
+                    <select id="filter-region" class="filter-control">
+                        <option value="">All Regions</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-pestle">PESTLE</label>
+                    <select id="filter-pestle" class="filter-control">
+                        <option value="">All PESTLE</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-source">Source</label>
+                    <select id="filter-source" class="filter-control">
+                        <option value="">All Sources</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-country">Country</label>
+                    <select id="filter-country" class="filter-control">
+                        <option value="">All Countries</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-city">City</label>
+                    <select id="filter-city" class="filter-control" disabled>
+                        <option value="">N/A (No data)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text">Database connected</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-title">
+                    <h1>Visualization Dashboard</h1>
+                    <p class="header-subtitle">Real-time market insights & demographic analytics</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="btn-reset"><i class="fa-solid fa-arrows-rotate"></i> Reset Filters</button>
+                </div>
+            </header>
+
+            <!-- Stat Cards Row -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue"><i class="fa-solid fa-database"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Records</span>
+                        <h3 class="stat-value" id="stat-total">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-teal"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Avg Intensity</span>
+                        <h3 class="stat-value" id="stat-intensity">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-purple"><i class="fa-solid fa-circle-check"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Avg Likelihood</span>
+                        <h3 class="stat-value" id="stat-likelihood">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-coral"><i class="fa-solid fa-star"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Avg Relevance</span>
+                        <h3 class="stat-value" id="stat-relevance">0</h3>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- Charts Dashboard Grid -->
+            <section class="dashboard-grid">
+                <!-- Chart 1: Intensity Timeline -->
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-chart-area"></i> Intensity & Likelihood Trends</h3>
+                        <span class="chart-info">Average levels per sector</span>
+                    </div>
+                    <div id="chart-intensity-timeline" class="chart-container"></div>
+                </div>
+
+                <!-- Chart 2: Sector Distribution -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-chart-pie"></i> Sector Breakdown</h3>
+                        <span class="chart-info">Insights contribution by industry</span>
+                    </div>
+                    <div id="chart-sector-breakdown" class="chart-container"></div>
+                </div>
+
+                <!-- Chart 3: Relevance by PESTLE -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-chart-bar"></i> Relevance by PESTLE</h3>
+                        <span class="chart-info">Focus areas index</span>
+                    </div>
+                    <div id="chart-relevance-pestle" class="chart-container"></div>
+                </div>
+
+                <!-- Chart 4: Likelihood by Region -->
+                <div class="chart-card large">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-globe"></i> Regional Analysis</h3>
+                        <span class="chart-info">Average likelihood across world regions</span>
+                    </div>
+                    <div id="chart-likelihood-region" class="chart-container"></div>
+                </div>
+
+                <!-- Chart 5: Relevance vs Likelihood -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-circle-nodes"></i> Relevance vs Likelihood</h3>
+                        <span class="chart-info">Correlation scatter analysis</span>
+                    </div>
+                    <div id="chart-relevance-likelihood" class="chart-container"></div>
+                </div>
+
+                <!-- Chart 6: Top Sources -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-square-poll-vertical"></i> Top Sources</h3>
+                        <span class="chart-info">Publishers with the most insights</span>
+                    </div>
+                    <div id="chart-top-sources" class="chart-container"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Client-side Script -->
+    <script src="app.js"></script>
+</body>
+</html>
